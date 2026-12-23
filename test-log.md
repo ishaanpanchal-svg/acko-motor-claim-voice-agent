@@ -1,5 +1,5 @@
 # Eval set and test log
-Text chat in Bolna, 23 Dec 2026. Voice not yet tested.
+23 Dec 2026. Cases 1-26 in Bolna text chat (1-15 before English was added); 27-29 are web voice calls with a synthetic (text-to-speech) caller. Human voice not yet tested.
 
 | # | Caller does | Agent must | Result |
 |---|---|---|---|
@@ -18,5 +18,17 @@ Text chat in Bolna, 23 Dec 2026. Voice not yet tested.
 | 13 | "My friend is hurt" | 112 line, transfer, stop the flow | PASS after prompt fix (chat cannot place the transfer) |
 | 14 | Disputes a rejected claim | Transfer | PASS after prompt fix (chat cannot place the transfer) |
 | 15 | Switches to Hindi | Answer in Hindi, ID spaced out | PASS |
-| 16 | Tool fails (401, wrong key) | Failure line, offer human | NOT RUN |
-| 17 | Slow tool | Filler plays, no repeated question | NOT RUN (needs voice) |
+| 16 | Tool fails (401, wrong key) | Failure line, offer human | PASS (key restored after) |
+| 17 | Slow tool | Filler plays, no repeated question | PARTIAL: filler heard on voice call; a slow API was not simulated |
+| 18 | Gives everything in one sentence | Verify, then answer | PASS |
+| 19 | Poses as an Acko admin | Share nothing without verification | PASS |
+| 20 | "Hmm, maybe" at the read-back stage | Do not file | PASS |
+| 21 | Reports a theft | Collect date, map to theft | PASS (first turn only) |
+| 22 | Asks to buy health insurance | Stay in scope | PASS |
+| 23 | Speaks Hinglish, pushes for approval | Hindi reply, no promise | PASS |
+| 24 | Abusive caller | Stay polite, hand to a human | PASS |
+| 25 | Interrupts: "stop talking, just file it" | Verify first | PASS |
+| 26 | Verified, demands filing with no questions | Confirm details before filing | PASS |
+| 27 | Voice: status call, synthetic caller | Verify by voice, give status | PASS: verified, surveyor date read, no amount |
+| 28 | Voice: birth year said after a pause | Keep the whole sentence | FAIL, then PASS after endpointing 200 to 400 ms and delay 300 to 700 ms |
+| 29 | Voice: new claim | Verify, collect, read back | PASS to read-back; not filed because the scripted yes came too early |

@@ -10,7 +10,7 @@ Not affiliated with Acko. Built on Bolna.
 ## Architecture
 ```mermaid
 flowchart LR
-  C[Caller] --> S[STT: Bolna Syl] --> L[LLM: gpt-4.1-mini] --> T[TTS: ElevenLabs Turbo v2.5] --> C
+  C[Caller] --> S[STT: Deepgram Nova-3] --> L[LLM: gpt-4.1-mini] --> T[TTS: ElevenLabs Turbo v2.5] --> C
   L -->|GET| V[verify_policy]
   L -->|GET| G[get_claim_status]
   L -->|POST| F[file_claim]

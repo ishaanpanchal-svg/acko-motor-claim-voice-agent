@@ -1,0 +1,107 @@
+[
+  {
+    "name": "verify_policy",
+    "description": "Use this first, once the caller has given policy number and date of birth. If verified is false, ask for the date of birth again; share nothing before verified is true.",
+    "pre_call_message": "Thank you. One moment while I find your policy.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "policy_number": {
+          "type": "string",
+          "description": "Format POL-100102."
+        },
+        "dob": {
+          "type": "string",
+          "description": "YYYY-MM-DD."
+        }
+      },
+      "required": [
+        "policy_number",
+        "dob"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "param": {
+        "policy_number": "%(policy_number)s",
+        "dob": "%(dob)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/policies",
+      "api_token": "Bearer <CLASS_KEY>",
+      "headers": {}
+    }
+  },
+  {
+    "name": "get_claim_status",
+    "description": "Use when a verified caller asks about a claim. Check policy_number in the result matches the verified policy before reading anything.",
+    "pre_call_message": "Let me check the status of that claim.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "description": "Format CLM-5002."
+        }
+      },
+      "required": [
+        "claim_id"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "param": {
+        "claim_id": "%(claim_id)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/claims",
+      "api_token": "Bearer <CLASS_KEY>",
+      "headers": {}
+    }
+  },
+  {
+    "name": "file_claim",
+    "description": "Use only for an active policy, after reading all four details back and hearing a clear yes.",
+    "pre_call_message": "Thank you. I am registering your claim now.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "policy_number": {
+          "type": "string",
+          "description": "Verified policy number."
+        },
+        "incident_date": {
+          "type": "string",
+          "description": "YYYY-MM-DD, not in the future."
+        },
+        "damage_type": {
+          "type": "string",
+          "description": "collision, theft, flood, fire, glass or other."
+        },
+        "description": {
+          "type": "string",
+          "description": "One or two sentences."
+        }
+      },
+      "required": [
+        "policy_number",
+        "incident_date",
+        "damage_type",
+        "description"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "POST",
+      "param": {
+        "policy_number": "%(policy_number)s",
+        "incident_date": "%(incident_date)s",
+        "damage_type": "%(damage_type)s",
+        "description": "%(description)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/insurance/claims",
+      "api_token": "Bearer <CLASS_KEY>",
+      "headers": {}
+    }
+  }
+]
